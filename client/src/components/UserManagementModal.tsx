@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -32,10 +32,22 @@ export default function UserManagementModal({
 }: UserManagementModalProps) {
   const { toast } = useToast();
   const [newUserEmail, setNewUserEmail] = useState('');
-  const [authorizedUsers, setAuthorizedUsers] = useState<UserAccess[]>([
-    { email: 'admin@company.com', role: 'admin', grantedAt: '2024-01-15' },
-    { email: 'user@company.com', role: 'user', grantedAt: '2024-01-20' },
-  ]);
+  const [authorizedUsers, setAuthorizedUsers] = useState<UserAccess[]>([]);
+
+  // Initialize authorized users based on card's current access
+  useEffect(() => {
+    if (card) {
+      // Initialize with sample data for demonstration
+      const hasUserAccess = card.roleAccess?.includes('user') ?? false;
+      if (hasUserAccess) {
+        setAuthorizedUsers([
+          { email: 'user@company.com', role: 'user', grantedAt: '2024-01-20' },
+        ]);
+      } else {
+        setAuthorizedUsers([]);
+      }
+    }
+  }, [card]);
 
   const handleAddUser = () => {
     if (!newUserEmail.trim()) {
@@ -81,17 +93,24 @@ export default function UserManagementModal({
 
   const handleSaveChanges = () => {
     if (card) {
-      // Update the card's role access based on authorized users
-      const roleAccess = authorizedUsers.length > 0 ? ['admin', 'user'] : ['admin'];
+      // Create specific role access based on authorized users
+      const roleAccess = ['admin']; // Admin always has access
       
+      // Add 'user' role only if there are authorized users
+      if (authorizedUsers.length > 0) {
+        roleAccess.push('user');
+      }
+      
+      console.log('Updating card:', card.id, 'with roleAccess:', roleAccess);
+      
+      // Update only this specific card, not affecting others
       onUpdateCard(card.id, {
-        ...card,
         roleAccess
       });
 
       toast({
         title: "Access Updated",
-        description: "User access permissions have been saved.",
+        description: `Access permissions updated for ${card.name}`,
       });
       
       onClose();

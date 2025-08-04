@@ -8,7 +8,7 @@ import ChatPanel from '@/components/ChatPanel';
 import AdminModal from '@/components/AdminModal';
 import UserManagementModal from '@/components/UserManagementModal';
 import { Button } from '@/components/ui/button';
-import { MessageCircle, Sun, Moon, LogOut } from 'lucide-react';
+import { MessageCircle, Sun, Moon, LogOut, Plus } from 'lucide-react';
 import { useTheme } from '@/contexts/ThemeContext';
 import { motion, AnimatePresence } from 'framer-motion';
 
@@ -59,13 +59,27 @@ export default function EnhancedDashboardPage() {
               initial={{ y: -20, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{ delay: 0.1 }}
+              className="flex items-center justify-between"
             >
-              <h1 className="text-3xl font-bold text-gray-900 dark:text-white">
-                Analytics Dashboard
-              </h1>
-              <p className="mt-2 text-gray-600 dark:text-gray-400">
-                Monitor your key metrics and insights across all departments
-              </p>
+              <div>
+                <h1 className="text-3xl font-bold text-gray-900 dark:text-white">
+                  Analytics Dashboard
+                </h1>
+                <p className="mt-2 text-gray-600 dark:text-gray-400">
+                  Monitor your key metrics and insights across all departments
+                </p>
+              </div>
+              
+              {/* Add Card Button - Outside the module */}
+              {user?.role === 'admin' && (
+                <Button
+                  onClick={() => setIsAdminModalOpen(true)}
+                  className="bg-primary hover:bg-primary/90 text-primary-foreground"
+                >
+                  <Plus className="h-4 w-4 mr-2" />
+                  Add Card
+                </Button>
+              )}
             </motion.div>
 
             {/* Dashboard Cards Grid */}
