@@ -7,7 +7,7 @@ import { AuthProvider, useAuth } from "@/contexts/AuthContext";
 import { ThemeProvider } from "@/contexts/ThemeContext";
 import { AppProvider } from "@/contexts/AppContext";
 import LoginPage from "@/pages/login";
-import DashboardPage from "@/pages/dashboard";
+import EnhancedDashboardPage from "@/pages/enhanced-dashboard";
 import NotFound from "@/pages/not-found";
 
 function ProtectedRoute() {
@@ -17,7 +17,7 @@ function ProtectedRoute() {
     return <LoginPage />;
   }
   
-  return <DashboardPage />;
+  return <EnhancedDashboardPage />;
 }
 
 function Router() {

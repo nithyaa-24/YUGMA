@@ -6,7 +6,8 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent } from '@/components/ui/card';
 import { Alert, AlertDescription } from '@/components/ui/alert';
-import { BarChart3, AlertCircle, AlertTriangle, Sun, Moon } from 'lucide-react';
+import { AlertCircle, AlertTriangle, Sun, Moon } from 'lucide-react';
+import Logo from '@/components/Logo';
 import { motion } from 'framer-motion';
 
 export default function LoginPage() {
@@ -67,9 +68,9 @@ export default function LoginPage() {
             initial={{ scale: 0 }}
             animate={{ scale: 1 }}
             transition={{ delay: 0.2, type: "spring", stiffness: 300 }}
-            className="mx-auto h-16 w-16 bg-primary rounded-full flex items-center justify-center mb-4"
+            className="mx-auto mb-4"
           >
-            <BarChart3 className="h-8 w-8 text-primary-foreground" />
+            <Logo className="h-16 w-16" />
           </motion.div>
           <h2 className="text-3xl font-bold text-gray-900 dark:text-white">YUGMA</h2>
           <p className="mt-2 text-sm text-gray-600 dark:text-gray-400">Where systems unite, insights ignite</p>
@@ -143,16 +144,7 @@ export default function LoginPage() {
           </CardContent>
         </Card>
 
-        {/* Demo Credentials */}
-        <Card className="w-full">
-          <CardContent className="pt-4">
-            <p className="text-xs text-gray-500 dark:text-gray-400 mb-2">Demo Credentials:</p>
-            <div className="space-y-1 text-xs">
-              <p><strong>Admin:</strong> admin / admin123</p>
-              <p><strong>User:</strong> user / user123</p>
-            </div>
-          </CardContent>
-        </Card>
+
       </motion.div>
     </div>
   );

@@ -38,7 +38,30 @@ export default function ChatPanel() {
     setIsLoading(true);
 
     try {
-      const response = await generateChatResponse(inputMessage, chatMessages);
+      // Basic chatbot responses for common queries
+      let response = '';
+      const lowerMessage = inputMessage.toLowerCase();
+      
+      if (lowerMessage.includes('hello') || lowerMessage.includes('hi') || lowerMessage.includes('hey')) {
+        response = 'Hello! I\'m your YUGMA assistant. I can help you with dashboard navigation, module access, and general questions. How can I assist you today?';
+      } else if (lowerMessage.includes('help')) {
+        response = 'I can help you with:\n• Navigating the dashboard\n• Understanding module access\n• Explaining card features\n• Contact information for support\n\nWhat specifically would you like help with?';
+      } else if (lowerMessage.includes('access') || lowerMessage.includes('permission')) {
+        response = 'Access to modules is controlled by your administrator. If you need access to a specific module, please contact your admin or email support@company.com with your request.';
+      } else if (lowerMessage.includes('card') || lowerMessage.includes('module')) {
+        response = 'Dashboard cards represent different department modules like PMO, RMG, Sales, and Finance. Click on accessible cards to view detailed information. Restricted cards will be grayed out.';
+      } else if (lowerMessage.includes('thank')) {
+        response = 'You\'re welcome! Feel free to ask me anything else about YUGMA.';
+      } else if (lowerMessage.includes('bye') || lowerMessage.includes('goodbye')) {
+        response = 'Goodbye! Have a great day working with YUGMA.';
+      } else {
+        // Try to use AI if available, otherwise provide generic response
+        try {
+          response = await generateChatResponse(inputMessage, chatMessages);
+        } catch (aiError) {
+          response = 'I understand you\'re asking about "' + inputMessage + '". For specific assistance, please contact your system administrator or email support@company.com. I can help with basic navigation and access questions.';
+        }
+      }
       
       const aiMessage: ChatMessage = {
         id: (Date.now() + 1).toString(),
@@ -53,7 +76,7 @@ export default function ChatPanel() {
       
       const errorMessage: ChatMessage = {
         id: (Date.now() + 1).toString(),
-        message: 'I apologize, but I encountered an error. Please try again or contact support.',
+        message: 'I apologize, but I encountered an error. Please try again or contact support@company.com.',
         sender: 'ai',
         timestamp: new Date().toISOString()
       };
